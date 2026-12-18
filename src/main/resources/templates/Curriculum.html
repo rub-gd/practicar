@@ -6,20 +6,30 @@
 </head>
 <body>
 	<h2>Datos del alumno</h2>
-		<form>
-			<p>Nombre:<span th:text="${nombre}"></span></p>
-			<p>Apellidos:<span th:text="${apellidos}"></span></p>
-			<p>DNI:<span th:text="${dni}"></span></p>
-			<p>Nombre de usuario:<span th:text="${usuario}"></span></p>
-			<p>Edad:<span th:text="${edad}"></span></p>
-			<p>Fecha de nacimiento:<span th:text="${fechaDeNacimiento}"></span></p>
-		</form>
+		<p>Nombre: <span th:text="${nombre}"></span></p>
+		<p>Apellidos: <span th:text="${apellidos}"></span></p>
+		<p>DNI: <span th:text="${dni}"></span></p>
+		<p>Nombre de usuario: <span th:text="${usuario}"></span></p>
+		<p>Edad: <span th:text="${edad}"></span></p>
+		<p>Fecha de nacimiento: <span th:text="${fechaDeNacimiento}"></span></p>
 	<h2>Aptitudes</h2>
-		<ul>
-					
+		<ul th:each="aptitud : ${aptitudes}">
+			<li th:text="${aptitud.nombreAptitud}"></li>
 		</ul>
 	<h2>Formación</h2>
+		<ul th:each="formacion : ${formaciones}">
+			<li th:text="${formacion.titulo}"></li>
+			<li th:text="${formacion.lugarCursado}"></li>
+			<li th:text="${formacion.inicioFecha}"></li>
+			<li th:text="${formacion.finFecha}"></li>
+		</ul>
 	<h2>Formación complementaria</h2>
+		<ul th:each="formacionComplementaria : ${formacionesComplementarias}">
+			<li th:text="${formacionComplementaria.tituloComplementaria}"></li>
+			<li th:text="${formacionComplementaria.lugarCursadoComplementaria}"></li>
+			<li th:text="${formacionComplementaria.inicioFechaComplementaria}"></li>
+			<li th:text="${formacionComplementaria.finFechaComplementaria}"></li>
+		</ul>
 	<h2>Experiencias</h2>
 </body>
 </html>

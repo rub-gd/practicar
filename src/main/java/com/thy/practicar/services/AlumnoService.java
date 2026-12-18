@@ -15,9 +15,9 @@ public class AlumnoService {
 	}
 	
 
-	public Alumno buscarAlumno(String usuario, String contrasenia) {
+	public AlumnoResponseDto buscarAlumno(String usuario, String contrasenia) {
 		Alumno usuarioEncontrado = alumnoRepository.findByUsuarioAndContrasenia(usuario, contrasenia).orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
-			return usuarioEncontrado;
+			return convertirUsuarioCogido(usuarioEncontrado);
 	}
 	
 	public AlumnoResponseDto convertirUsuarioCogido(Alumno convertirAlumno){

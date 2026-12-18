@@ -14,11 +14,11 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table (name = "Curriculum", schema = "curriculum")
+@Table (name = "Curriculum", schema = "practicar")
 public class Curriculum {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id_curriculum")private Integer id_curriculum;
+	@Column(name = "id_curriculum")private Integer idCurriculum;
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "curriculum")private List<Experiencia> experiencia;
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "curriculum")private List<Formacion> formacion;
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "curriculum")private List<Aptitudes> aptitudes;
@@ -30,12 +30,12 @@ public class Curriculum {
 		
 	}
 
-	public Integer getId_curriculum() {
-		return id_curriculum;
+	public Integer getIdCurriculum() {
+		return idCurriculum;
 	}
 
-	public void setId_curriculum(Integer id_curriculum) {
-		this.id_curriculum = id_curriculum;
+	public void setIdCurriculum(Integer idCurriculum) {
+		this.idCurriculum = idCurriculum;
 	}
 
 

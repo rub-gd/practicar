@@ -11,7 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "aptitudes", schema = "curriculum")
+@Table(name = "aptitudes", schema = "practicar")
 public class Aptitudes {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
